@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- For the OLD address (dn4563.github.io), on the day the free kits close. Saved progress can only be read from that address, so
+     this one page stays there and carries it to the new site. It has no kit content in it. How to use it: SETUP.md, Part 8. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Study Hub has moved</title>
+<style>
+:root{color-scheme:light dark;--g:#F4F6FD;--s:#fff;--i:#10162F;--m:#565F7E;--r:#DDE2F2;--a:#1F4FE0;--b:#173CB0}
+@media(prefers-color-scheme:dark){:root{--g:#10131F;--s:#1A1F30;--i:#EDF0FA;--m:#A4ADC9;--r:#2C334A;--a:#2F5EEA;--b:#1E44B8}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{font:18px/1.55 system-ui,sans-serif;margin:0;background:var(--g);color:var(--i)}main{max-width:36rem;margin:0 auto;padding:clamp(28px,8vh,80px) 20px 60px}
+h1{font:700 clamp(2.1rem,8vw,3rem)/1.08 Georgia,serif;margin:0 0 14px;text-wrap:balance}h2{font:700 1.35rem/1.25 Georgia,serif;margin:0 0 6px}p{margin:0 0 16px}
+.box{background:var(--s);border:1px solid var(--r);border-radius:18px;padding:22px;margin:26px 0}#list{list-style:none;margin:12px 0 20px;padding:0}#list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-top:1px solid var(--r)}#list span{color:var(--m)}
+button,a.go{display:inline-flex;align-items:center;justify-content:center;font:650 1.05rem/1.25 system-ui,sans-serif;min-height:52px;padding:12px 24px;border-radius:14px;border:0;background:var(--a);color:#fff;text-decoration:none;box-shadow:0 4px 0 var(--b);cursor:pointer}button.two{background:none;color:var(--i);border:2px solid var(--r);box-shadow:none}button:active,a.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b)}button.two:active{box-shadow:none}button:disabled{opacity:.6}:focus-visible{outline:3px solid var(--i);outline-offset:3px}
+.m{color:var(--m);font-size:.95rem;margin:16px 0 0}details{border-top:1px solid var(--r);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--r)}summary{cursor:pointer;font-weight:600;padding:12px 0}#done:empty{display:none}#done{font-weight:600}ul.d{margin:0 0 16px;padding-left:1.2em}ul.d li{margin-bottom:8px}a{color:inherit}
+@media(prefers-reduced-motion:reduce){button:active,a.go:active{transform:none}}
+</style></head>
+<body><main><h1>Study Hub has moved</h1>
+<p>The study kits are on a new site now. This old one is closed.</p>
+<noscript><p><a class="go" href="https://studyhub.davidnoskow.workers.dev/">Open the new Study Hub</a></p></noscript>
+<section class="box" id="yes" hidden><h2>Your progress can come with you</h2><p>Here is what's saved in this browser:</p><ul id="list"></ul>
+<form method="post" action="https://studyhub.davidnoskow.workers.dev/bring/" id="f"><input type="hidden" name="data"><button>Move my progress to the new Study Hub</button></form>
+<p class="m">Next, you sign in there with Google and press one button to add it to your account. Only your progress moves, never questions or answers.</p></section>
+<section class="box" id="no" hidden><h2>No progress in this browser</h2><p>There is nothing saved here to move, so you can go straight to the new site.</p><a class="go" href="https://studyhub.davidnoskow.workers.dev/">Open the new Study Hub</a></section>
+<details><summary>Used another phone or computer too?</summary><p>Progress lives in one browser on one device. Open this page once on each one you studied on, and move it from there. The new site adds them together.</p></details>
+<details><summary>Something is missing?</summary><ul class="d"><li><b>You used a different browser.</b> Try the one you studied in. Chrome can't see what Safari saved.</li><li><b>You opened the kit from an icon on your iPhone's Home Screen.</b> That icon keeps its own progress, apart from Safari. Open the icon and move it from there.</li><li><b>You haven't opened the kit in Safari for a week or more.</b> Safari can erase a site's saved progress after about a week without a visit. If it did, nobody can get it back.</li></ul></details>
+<details id="file" hidden><summary>The button doesn't work?</summary><p>Save your progress as a file instead. The file is locked, so only the new Study Hub can open it. Then open the new site, go to <b>Settings</b>, press <b>Bring it over</b> and choose the file.</p><p><button class="two" id="save" type="button">Save a file</button></p><p id="done" role="status"></p></details>
+</main>
+<script>
+var NEW = "https://studyhub.davidnoskow.workers.dev", $ = function (id) { return document.getElementById(id); }, data = {}, n = {};
+var NAMES = { psych: "AP Psychology", chem: "Pre-AP Chemistry", apworld: "AP World History", apbus: "AP Business", jhist: "Jewish History Honors", hebrew: "Hebrew 10 Advanced", aplang: "AP English Language", precalc: "Pre-Calculus Honors" };
+try {
+  for (var i = 0; i < localStorage.length; i++) {
+    var k = localStorage.key(i), m = /^sk:([a-z0-9-]+):(.+)$/.exec(k), v = localStorage.getItem(k);
+    if (!m || !NAMES[m[1]] || m[2] === "last") continue; // "last" is only which unit was open
+    data[k] = v; n[m[1]] = n[m[1]] || 0;
+    if (/:kit$/.test(k)) try { var o = JSON.parse(v).known || {}; for (var c in o) if (o[c]) n[m[1]]++; } catch (e) {}
+  }
+} catch (e) {}
+var ids = Object.keys(NAMES).filter(function (id) { return id in n; });
+ids.forEach(function (id) { var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = NAMES[id]; s.textContent = n[id] ? n[id] + (n[id] === 1 ? " card" : " cards") + " you know" : "Answers and settings"; li.append(b, s); $("list").append(li); });
+$(ids.length ? "yes" : "no").hidden = false; $("file").hidden = !ids.length;
+$("f").onsubmit = function () { $("f").elements.data.value = JSON.stringify(data); };
+$("save").onclick = function () {
+  var b = $("save"), say = function (t) { $("done").textContent = t; b.disabled = false; };
+  b.disabled = true; $("done").textContent = "Saving…";
+  fetch(NEW + "/api/move", { method: "POST", body: JSON.stringify(data) }).then(function (r) {
+    if (!r.ok) return r.json().then(function (o) { say(o.error); });
+    return r.blob().then(function (f) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = "my-progress.studyhub"; document.body.append(a); a.click(); a.remove();
+      say("Saved as my-progress.studyhub. Keep it until you've added it on the new site.");
+    });
+  }).catch(function () { say("The new site didn't answer. Check your internet and try again. Nothing is lost."); });
+};
+</script></body></html>
